@@ -8,26 +8,12 @@
 </style>
 </head>
 <body>
-<div id="intro"><div class="intro-card"><div class="heart">♡</div><div class="eyebrow">A little world made for you</div><h1>Forever Papuuma</h1><p>Somewhere between our memories and our dreams, there is a little museum waiting for you.<br><b>Are you ready to discover our story?</b></p><button class="btn" id="enter" type="button" onclick="window.unlockPapuumaMuseum && window.unlockPapuumaMuseum()">UNLOCK OUR WORLD&nbsp; ♥</button><p style="font-size:11px;margin-bottom:0">Made with love by RK</p></div></div>
+<div id="intro"><div class="intro-card"><div class="heart">♡</div><div class="eyebrow">A little world made for you</div><h1>Forever Papuuma</h1><p>Somewhere between our memories and our dreams, there is a little museum waiting for you.<br><b>Are you ready to discover our story?</b></p><button class="btn" id="enter" type="button" onclick="document.getElementById('intro').remove()">UNLOCK OUR WORLD&nbsp; ♥</button><p style="font-size:11px;margin-bottom:0">Made with love by RK</p></div></div>
 <div id="hud"><div class="pill">♡ FOREVER PAPUUMA<div id="progress">0 / 6 memories discovered</div></div><div class="pill" id="roomname">THE SECRET GALLERY</div></div>
 <div id="hint">Walk around and tap a framed memory to discover it.</div><div id="mobile"><div id="stick"></div></div><div id="looktip">Drag anywhere to look around</div>
 <div id="modal"><div class="note"><div class="heart">♡</div><div class="eyebrow" id="noteTag">A MEMORY</div><h2 id="noteTitle">A little piece of us</h2><p id="noteText"></p><button class="btn" id="close">BACK TO OUR WORLD</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script>
-// Keep the entrance usable even if the external Three.js module is slow or unavailable.
-(function () {
-  window.unlockPapuumaMuseum = function () {
-    const intro = document.getElementById('intro');
-    if (!intro) return;
-    intro.classList.add('hide');
-    window.setTimeout(function () {
-      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-    }, 900);
-  };
-  const enterButton = document.getElementById('enter');
-  if (enterButton) enterButton.addEventListener('click', window.unlockPapuumaMuseum);
-})();
-</script>
+
 <script type="module">
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#f4f0ea');scene.fog=new THREE.Fog('#f4f0ea',18,48);
