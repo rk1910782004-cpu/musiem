@@ -13,6 +13,18 @@
 <div id="hint">Walk around and tap a framed memory to discover it.</div><div id="mobile"><div id="stick"></div></div><div id="looktip">Drag anywhere to look around</div>
 <div id="modal"><div class="note"><div class="heart">♡</div><div class="eyebrow" id="noteTag">A MEMORY</div><h2 id="noteTitle">A little piece of us</h2><p id="noteText"></p><button class="btn" id="close">BACK TO OUR WORLD</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
+// Keep the entrance usable even if the external Three.js module is slow or unavailable.
+(function () {
+  const enterButton = document.getElementById('enter');
+  const intro = document.getElementById('intro');
+  if (!enterButton || !intro) return;
+  enterButton.addEventListener('click', function () {
+    intro.classList.add('hide');
+    window.setTimeout(function () { intro.remove(); }, 900);
+  });
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#f4f0ea');scene.fog=new THREE.Fog('#f4f0ea',18,48);
@@ -29,8 +41,7 @@ for(const z of [-12,-5,2]){cube(7,3,.18,wall,-7.5,1.5,z);cube(7,3,.18,wall,7.5,1
 const memories=[
  ['The First Spark','I still smile when I think about how our story began. One little moment became a thousand reasons to be grateful.','Snapchat-1559345497.jpg'],
  ['Your Smile','If I could keep one view forever, it would be your smile. It makes even an ordinary day feel special.','Snapchat-244124353.jpg'],
- ['Our Little Moments','It is never just t
-he big days. The silly talks, the tiny jokes and the quiet moments are my favourite memories.','Snapchat-412145590.jpg'],
+ ['Our Little Moments','It is never just the big days. The silly talks, the tiny jokes and the quiet moments are my favourite memories.','Snapchat-412145590.jpg'],
  ['My Favourite Person','In a world full of people, my heart keeps choosing you. Thank you for being my favourite part of the story.','Snapchat-418504797.jpg'],
  ['Always Us','We are still writing our story. I hope there are countless pages, adventures and memories waiting ahead.','Snapchat-62544074.jpg'],
  ['A Promise','I cannot promise every day will be perfect. I can promise to keep learning, caring and choosing us with all my heart.','Snapchat-932624856.jpg']
@@ -111,7 +122,8 @@ const ray=new THREE.Raycaster(),center=new THREE.Vector2(0,0);function interact(
 renderer.domElement.addEventListener('click',()=>{if(!modalOpen)interact()});renderer.domElement.addEventListener('touchend',e=>{if(!modalOpen&&e.changedTouches.length===1){/* tap detection is handled by click on most browsers */}});
 function showMemory(i){const m=memories[i];found.add(i);document.getElementById('progress').textContent=found.size+' / 6 memories discovered';document.getElementById('noteTag').textContent='MEMORY '+String(i+1).padStart(2,'0');document.getElementById('noteTitle').textContent=m[0];document.getElementById('noteText').textContent=m[1];openModal()}
 function showFinal(){document.getElementById('noteTag').textContent='A LETTER FROM RK';document.getElementById('noteTitle').textContent='To my Papuuma ♡';document.getElementById('noteText').textContent='You have reached the last room, but not the end of our story.\n\nThank you for being a beautiful part of my life. Every memory here is a little reminder of how much you mean to me. I hope we keep creating new ones, one day at a time.\n\nWith all my love,\nRK ♥';openModal()}
-function openModal(){modalOpen=true;document.getElementById('modal').classList.add('show')}function closeModal(){modalOpen=false;document.getElementById('modal').classList.remove('show')}document.getElementById('close').onclick=closeModal;document.getElementById('enter').onclick=()=>{document.getElementById('intro').classList.add('hide');setTimeout(()=>document.getElementById('intro').remove(),900)};
+function openModal(){modalOpen=true;document.getElementById('modal').classList.add('show')}function closeModal(){modalOpen=false;document.getElementById('modal').classList.remove('show')}document.getElementById('close').onclick=closeModal;// The welcome button is handled by a small classic script before the 3D module loads.
+
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(!modalOpen){let f=moveF,s=moveS;if(keys.w||keys.arrowup)f+=1;if(keys.s||keys.arrowdown)f-=1;if(keys.a||keys.arrowleft)s-=1;if(keys.d||keys.arrowright)s+=1;const speed=3.2*dt;camera.position.x+=((Math.sin(yaw)*f)+(Math.cos(yaw)*s))*speed;camera.position.z+=((-Math.cos(yaw)*f)+(Math.sin(yaw)*s))*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9.5,9.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-17,8.5);camera.position.y=1.65;camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
 rk.rotation.y=Math.sin(clock.elapsedTime*.7)*.08;pap.rotation.y=-Math.sin(clock.elapsedTime*.7)*.08;pap.position.y=Math.sin(clock.elapsedTime*2)*.025;pap.userData.head.rotation.z=Math.sin(clock.elapsedTime*1.3)*.025;renderer.render(scene,camera)}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
 // Make the final door visible as a soft glowing destination marker
